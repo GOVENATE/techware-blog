@@ -1,5 +1,6 @@
+// Tipos de lo que responde la API
 export type Role = "admin" | "author" | "user" ;
-export interface author {
+export interface Author {
     id: string;
     name: string;
     role: Role;
@@ -48,4 +49,30 @@ export interface Paginated<T> {
     hasNextPage: boolean;
     hasPrevPage: boolean;
   };
+}
+
+export interface PostDetail extends Post {
+  content: string;
+}
+
+export interface CategoryWithCount extends Category {
+  postsCount: number;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  bio: string | null;
+  avatarUrl: string | null;
+  createdAt: string;
+}
+
+export interface Comment {
+  id: string;
+  content: string;
+  status: "approved" | "pending" | "rejected";
+  authorName: string;
+  createdAt: string;
 }

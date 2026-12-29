@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TECHWARE Blog
 
-## Getting Started
+Frontend de un blog hecho con Next.js (App Router), TypeScript y Tailwind CSS 4.
+Consume la [TECHWARE Blog API](https://techware-blog-api.vercel.app/docs).
 
-First, run the development server:
+## Cómo correrlo
 
 ```bash
+npm install
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Qué incluye
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Lista de artículos con paginación y detalle con relacionados.
+- Búsqueda por texto y filtros por categoría y etiqueta, guardados en la URL.
+- Registro, inicio y cierre de sesión.
+- Comentarios (hay que iniciar sesión).
+- Crear, editar y eliminar artículos, con borradores.
+- Estados de carga, error, vacío y página 404.
 
-## Learn More
+## Carpetas
 
-To learn more about Next.js, take a look at the following resources:
+- `app/`: páginas y server actions.
+- `components/`: piezas de la interfaz.
+- `lib/`: llamadas a la API, sesión, permisos y tipos.
+- `proxy.ts`: protege las rutas privadas.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Decisiones
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- El token se guarda en una cookie `httpOnly`, así el JavaScript del navegador no puede leerlo.
+- Las llamadas con sesión salen desde el servidor (server components y server actions).
+- El admin puede editar y eliminar cualquier artículo; los demás solo los suyos. La API valida lo mismo.
+- Los filtros viven en la URL para poder compartirla y usar el botón de atrás.
+- La API no tiene artículos relacionados, así que se muestran los de la misma categoría.
 
-## Deploy on Vercel
+## Pendiente
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- La API no tiene endpoints para editar ni borrar comentarios.
+- El contenido en Markdown se muestra como texto.
+- El formulario de artículos todavía no permite elegir etiquetas.
