@@ -36,12 +36,12 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
   return (
     <>
       <article className="mx-auto max-w-3xl">
-        <Link href="/" className="text-sm text-emerald-600 hover:underline">
+        <Link href="/" className="text-sm text-lime-700 hover:underline">
           ← Volver
         </Link>
 
-        <p className="mt-6 text-sm font-medium text-emerald-700">{post.category.name}</p>
-        <h1 className="mt-2 text-balance font-serif text-4xl font-bold text-emerald-950 sm:text-5xl">{post.title}</h1>
+        <p className="mt-6 text-sm font-medium text-lime-700">{post.category.name}</p>
+        <h1 className="mt-2 text-balance text-4xl font-bold text-neutral-900 sm:text-5xl">{post.title}</h1>
         <p className="mt-4 text-sm text-gray-500">
           {post.author.name} · {formatDate(post.publishedAt ?? post.createdAt)} ·{" "}
           {post.readingTimeMinutes} min de lectura
@@ -63,7 +63,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
             <li key={tag.id}>
               <Link
                 href={`/?tag=${tag.slug}`}
-                className="block rounded-full bg-gray-200 px-3 py-1 text-xs hover:bg-emerald-100"
+                className="block rounded-full bg-gray-200 px-3 py-1 text-xs hover:bg-lime-200"
               >
                 #{tag.name}
               </Link>
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="font-serif text-3xl font-bold text-emerald-950">Artículos relacionados</h2>
+          <h2 className="text-3xl font-bold text-neutral-900">Artículos relacionados</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <PostCard key={item.id} post={item} />

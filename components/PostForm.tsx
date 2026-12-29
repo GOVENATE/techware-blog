@@ -5,7 +5,7 @@ import { savePost, type PostState, type PostValues } from "@/app/actions/posts";
 import type { Category } from "@/lib/types";
 
 const input =
-  "mt-1 w-full rounded-xl bg-white px-4 py-3 font-normal ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-emerald-500";
+  "mt-1 w-full rounded-xl bg-white px-4 py-3 font-normal ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-lime-500";
 
 interface Props {
   id?: string;
@@ -56,7 +56,7 @@ export function PostForm({ id, initial, categories }: Props) {
 
       {state.error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">{state.error}</p>}
 
-      <button disabled={pending} className="rounded-full bg-emerald-800 px-6 py-3 text-white hover:bg-emerald-900 disabled:opacity-60">
+      <button disabled={pending} className="rounded-full bg-neutral-900 px-6 py-3 text-white hover:bg-neutral-700 disabled:opacity-60">
         {pending ? "Guardando..." : "Guardar"}
       </button>
     </form>

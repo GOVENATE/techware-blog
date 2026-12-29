@@ -7,7 +7,7 @@ import { deletePost } from "@/app/actions/posts";
 export function PostActions({ id, slug }: { id: string; slug: string }) {
   return (
     <div className="mt-4 flex items-center gap-4 text-sm font-medium">
-      <Link href={`/posts/${slug}/editar`} className="text-emerald-700 hover:underline">
+      <Link href={`/posts/${slug}/editar`} className="text-lime-700 hover:underline">
         Editar
       </Link>
       <form

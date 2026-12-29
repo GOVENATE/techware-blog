@@ -18,11 +18,11 @@ export function CommentForm({ slug }: { slug: string }) {
         defaultValue={state.content}
         aria-label="Tu comentario"
         placeholder="Escribe tu comentario..."
-        className="w-full rounded-2xl bg-white p-4 ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-emerald-500"
+        className="w-full rounded-2xl bg-white p-4 ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-lime-500"
       />
       {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
-      {state.message && <p role="status" className="text-sm text-emerald-700">{state.message}</p>}
-      <button disabled={pending} className="rounded-full bg-emerald-800 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-60">
+      {state.message && <p role="status" className="text-sm text-lime-700">{state.message}</p>}
+      <button disabled={pending} className="rounded-full bg-neutral-900 px-5 py-2 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-60">
         {pending ? "Enviando..." : "Comentar"}
       </button>
     </form>

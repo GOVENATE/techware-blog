@@ -10,7 +10,7 @@ export default async function NewPostPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-serif text-4xl font-bold text-emerald-950">Nuevo artículo</h1>
+      <h1 className="text-4xl font-bold text-neutral-900">Nuevo artículo</h1>
       <PostForm categories={categories} />
     </div>
   );

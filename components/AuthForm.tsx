@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { login, register, type AuthState } from "@/app/actions/auth";
 
 const input =
-  "w-full rounded-xl bg-white px-4 py-3 ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-emerald-500";
+  "w-full rounded-xl bg-white px-4 py-3 ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-lime-500";
 
 // El mismo formulario sirve para login y registro
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
@@ -52,14 +52,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </p>
         )}
 
-        <button disabled={pending} className="w-full rounded-full bg-emerald-800 py-3 font-medium text-white hover:bg-emerald-900 disabled:opacity-60">
+        <button disabled={pending} className="w-full rounded-full bg-neutral-900 py-3 font-medium text-white hover:bg-neutral-700 disabled:opacity-60">
           {pending ? "Enviando..." : isRegister ? "Registrarme" : "Entrar"}
         </button>
       </form>
 
       <p className="mt-4 text-center text-sm text-gray-600">
         {isRegister ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?"}{" "}
-        <Link href={isRegister ? "/login" : "/registro"} className="text-emerald-600 hover:underline">
+        <Link href={isRegister ? "/login" : "/registro"} className="text-lime-700 hover:underline">
           {isRegister ? "Inicia sesión" : "Regístrate"}
         </Link>
       </p>

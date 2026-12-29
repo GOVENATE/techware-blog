@@ -16,8 +16,8 @@ export function Filters({ categories, filters }: Props) {
   const chip = (active: boolean) =>
     `rounded-full px-4 py-2 text-sm font-medium transition ${
       active
-        ? "bg-emerald-800 text-white"
-        : "bg-white text-gray-700 ring-1 ring-gray-200 hover:ring-emerald-300"
+        ? "bg-neutral-900 text-white"
+        : "bg-white text-gray-700 ring-1 ring-gray-200 hover:ring-neutral-900"
     }`;
 
   return (
@@ -31,11 +31,11 @@ export function Filters({ categories, filters }: Props) {
           defaultValue={q}
           placeholder="Buscar artículos..."
           aria-label="Buscar artículos"
-          className="w-full rounded-full bg-white px-5 py-3 ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full rounded-full bg-white px-5 py-3 ring-1 ring-gray-200 outline-none focus:ring-2 focus:ring-lime-500"
         />
         {category && <input type="hidden" name="category" value={category} />}
         {tag && <input type="hidden" name="tag" value={tag} />}
-        <button className="rounded-full bg-emerald-800 px-6 font-medium text-white hover:bg-emerald-900">
+        <button className="rounded-full bg-neutral-900 px-6 font-medium text-white hover:bg-neutral-700">
           Buscar
         </button>
       </Form>
@@ -58,7 +58,7 @@ export function Filters({ categories, filters }: Props) {
       {tag && (
         <p className="text-sm text-gray-600">
           Etiqueta: <strong>#{tag}</strong>{" "}
-          <Link href={homeUrl({ q, category })} className="text-emerald-600 hover:underline">
+          <Link href={homeUrl({ q, category })} className="text-lime-700 hover:underline">
             Quitar
           </Link>
         </p>

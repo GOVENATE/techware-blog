@@ -8,7 +8,7 @@ export default function ErrorPage({ retry }: { error: unknown; retry: () => void
       <p className="mt-2 text-gray-600">No pudimos cargar la información.</p>
       <button
         onClick={() => retry()}
-        className="mt-6 rounded-full bg-emerald-800 px-5 py-2 text-white hover:bg-emerald-900"
+        className="mt-6 rounded-full bg-neutral-900 px-5 py-2 text-white hover:bg-neutral-700"
       >
         Reintentar
       </button>

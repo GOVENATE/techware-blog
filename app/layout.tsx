@@ -28,10 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <header className="sticky top-3 z-10 px-3">
-          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/60 bg-white/70 py-2 pl-4 pr-2 sm:pl-6 sm:pr-3 shadow-lg shadow-emerald-950/5 backdrop-blur-xl">
-            <Link href="/" className="whitespace-nowrap font-serif text-lg font-black sm:text-2xl tracking-tight text-emerald-950">
-              TECHWARE <span className="italic text-emerald-600">Blog</span>
+        <header className="sticky top-0 z-10 bg-[#f7f5f0]/80 backdrop-blur-md">
+          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5">
+            <Link href="/" className="whitespace-nowrap text-lg font-medium tracking-tight">
+              <span aria-hidden>✦ </span>TECHWARE
             </Link>
             {/* Lee la cookie en cada visita, por eso va dentro de Suspense */}
             <Suspense fallback={null}>
@@ -40,8 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>
-        <footer className="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
-          TECHWARE Blog
+        <footer className="mt-10 bg-neutral-900 text-sm text-neutral-400">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8">
+            <p className="text-lg font-medium text-white">
+              <span aria-hidden className="text-lime-300">✦ </span>TECHWARE
+            </p>
+            <p>Ideas y aprendizajes de nuestro equipo.</p>
+          </div>
         </footer>
       </body>
     </html>

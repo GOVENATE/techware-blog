@@ -12,7 +12,7 @@ export function Pagination({ filters, page, totalPages }: Props) {
   // Si solo hay una página no muestro nada
   if (totalPages <= 1) return null;
 
-  const button = "rounded-full bg-white px-5 py-2 ring-1 ring-gray-200 hover:ring-emerald-300";
+  const button = "rounded-full bg-white px-5 py-2 ring-1 ring-gray-200 hover:ring-neutral-900";
 
   return (
     <nav aria-label="Páginas" className="mt-10 flex items-center justify-center gap-4 text-sm">

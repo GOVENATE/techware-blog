@@ -1,4 +1,6 @@
 import { Filters } from "@/components/Filters";
+import { Hero } from "@/components/Hero";
+import { JoinBanner } from "@/components/JoinBanner";
 import { Pagination } from "@/components/Pagination";
 import { PostCard } from "@/components/PostCard";
 import { api } from "@/lib/api";
@@ -32,42 +34,38 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     api<{ data: CategoryWithCount[] }>("/categories"),
   ]);
 
-  // El artículo grande solo va en la primera página sin filtros
-  const showFeatured = page === 1 && !filters.q && !filters.category && !filters.tag;
+  // La portada grande solo va en la primera página sin filtros
+  const isHome = page === 1 && !filters.q && !filters.category && !filters.tag;
+  const featured = isHome ? posts[0] : undefined;
+  // El destacado ya se ve arriba, así que no se repite en la cuadrícula
+  const list = featured ? posts.slice(1) : posts;
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-4xl bg-emerald-950 px-6 py-14 text-white sm:px-12 sm:py-20">
-        {/* Manchas de luz decorativas */}
-        <div aria-hidden className="absolute -right-20 -top-24 size-80 rounded-full bg-emerald-400/30 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-lime-300/20 blur-3xl" />
+      {featured && <Hero post={featured} total={pagination.total} />}
 
-        <div className="relative">
-          <span className="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-200">
-            La revista de TECHWARE
-          </span>
-          <h1 className="mt-6 max-w-3xl text-balance font-serif text-5xl font-bold leading-none sm:text-7xl">
-            Ideas que se <span className="italic text-lime-300">construyen</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-emerald-100/80">
-            Arquitectura, diseño y desarrollo web, contado por nuestro equipo.
-          </p>
-        </div>
+      <section className="mt-16">
+        <p className="text-xs uppercase tracking-widest text-neutral-500">Explorar</p>
+        <h2 className="mt-1 text-4xl font-medium tracking-tight">
+          {isHome ? "Lo más reciente" : "Artículos"}
+        </h2>
+
+        <Filters categories={categories} filters={filters} />
+
+        {posts.length === 0 ? (
+          <p className="mt-10 text-neutral-500">No encontramos artículos con esos filtros.</p>
+        ) : (
+          <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {list.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        )}
+
+        <Pagination filters={filters} page={page} totalPages={pagination.totalPages} />
       </section>
 
-      <Filters categories={categories} filters={filters} />
-
-      {posts.length === 0 ? (
-        <p className="mt-10 text-gray-500">No encontramos artículos con esos filtros.</p>
-      ) : (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, index) => (
-            <PostCard key={post.id} post={post} featured={showFeatured && index === 0} />
-          ))}
-        </div>
-      )}
-
-      <Pagination filters={filters} page={page} totalPages={pagination.totalPages} />
+      {isHome && <JoinBanner />}
     </>
   );
 }

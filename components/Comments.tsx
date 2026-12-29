@@ -14,13 +14,13 @@ export async function Comments({ slug, user }: { slug: string; user: User | null
 
   return (
     <section className="mt-12 border-t border-gray-200 pt-8">
-      <h2 className="font-serif text-2xl font-bold text-emerald-950">Comentarios ({pagination.total})</h2>
+      <h2 className="text-2xl font-bold text-neutral-900">Comentarios ({pagination.total})</h2>
 
       {user ? (
         <CommentForm slug={slug} />
       ) : (
         <p className="mt-4 text-sm text-gray-600">
-          <Link href="/login" className="text-emerald-700 underline">
+          <Link href="/login" className="text-lime-700 underline">
             Inicia sesión
           </Link>{" "}
           para comentar.

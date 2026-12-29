@@ -9,10 +9,10 @@ export async function UserMenu() {
   if (!user) {
     return (
       <div className="flex items-center gap-3 whitespace-nowrap text-sm font-medium sm:gap-4">
-        <Link href="/login" className="hover:text-emerald-600">
+        <Link href="/login" className="hover:text-lime-700">
           Entrar
         </Link>
-        <Link href="/registro" className="rounded-full bg-emerald-800 px-4 py-2 text-white hover:bg-emerald-900">
+        <Link href="/registro" className="rounded-full bg-neutral-900 px-4 py-2 text-white hover:bg-neutral-700">
           Registrarme
         </Link>
       </div>
@@ -22,13 +22,13 @@ export async function UserMenu() {
   return (
     <div className="flex items-center gap-3 whitespace-nowrap text-sm font-medium sm:gap-4">
       {/* En celular estos enlaces están en el perfil */}
-      <Link href="/escribir" className="hidden hover:text-emerald-600 sm:block">
+      <Link href="/escribir" className="hidden hover:text-lime-700 sm:block">
         Escribir
       </Link>
-      <Link href="/mis-articulos" className="hidden hover:text-emerald-600 sm:block">
+      <Link href="/mis-articulos" className="hidden hover:text-lime-700 sm:block">
         {user.role === "admin" ? "Todos los artículos" : "Mis artículos"}
       </Link>
-      <Link href="/perfil" className="max-w-24 truncate hover:text-emerald-600 sm:max-w-32">
+      <Link href="/perfil" className="max-w-24 truncate hover:text-lime-700 sm:max-w-32">
         {user.name}
       </Link>
       <form action={logout}>

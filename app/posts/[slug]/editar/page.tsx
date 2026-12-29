@@ -26,7 +26,7 @@ export default async function EditPostPage({ params }: PageProps<"/posts/[slug]/
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-serif text-4xl font-bold text-emerald-950">Editar artículo</h1>
+      <h1 className="text-4xl font-bold text-neutral-900">Editar artículo</h1>
       <PostForm
         id={post.id}
         categories={categories}

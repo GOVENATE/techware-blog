@@ -17,10 +17,10 @@ export default async function MyPostsPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="font-serif text-4xl font-bold text-emerald-950">
+      <h1 className="text-4xl font-bold text-neutral-900">
         {user.role === "admin" ? "Todos los artículos" : "Mis artículos"}
       </h1>
-      <Link href="/escribir" className="mt-4 inline-block rounded-full bg-emerald-800 px-5 py-2 text-sm font-medium text-white">
+      <Link href="/escribir" className="mt-4 inline-block rounded-full bg-neutral-900 px-5 py-2 text-sm font-medium text-white">
         Nuevo artículo
       </Link>
 
@@ -30,10 +30,10 @@ export default async function MyPostsPage() {
         <ul className="mt-6 space-y-3">
           {posts.map((post) => (
             <li key={post.id} className="rounded-2xl bg-white p-5 ring-1 ring-gray-200">
-              <span className="text-xs font-semibold uppercase text-emerald-700">
+              <span className="text-xs font-semibold uppercase text-lime-700">
                 {post.status === "draft" ? "Borrador" : "Publicado"}
               </span>
-              <h2 className="font-serif text-xl font-bold">
+              <h2 className="text-xl font-bold">
                 <Link href={`/posts/${post.slug}`}>{post.title}</Link>
               </h2>
               <PostActions id={post.id} slug={post.slug} />
