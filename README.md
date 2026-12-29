@@ -3,6 +3,8 @@
 Frontend de un blog hecho con Next.js (App Router), TypeScript y Tailwind CSS 4.
 Consume la [TECHWARE Blog API](https://techware-blog-api.vercel.app/docs).
 
+![Portada del blog](docs/portada.jpg)
+
 ## Cómo correrlo
 
 ```bash
