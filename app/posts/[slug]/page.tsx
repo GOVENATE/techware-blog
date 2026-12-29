@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Markdown from "react-markdown";
 import { Comments } from "@/components/Comments";
 import { PostActions } from "@/components/PostActions";
 import { PostCard } from "@/components/PostCard";
@@ -53,9 +54,9 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
           <img src={post.coverImageUrl} alt="" className="mt-8 w-full rounded-2xl object-cover" />
         )}
 
-        {/* El contenido viene en Markdown; por ahora se muestra como texto */}
-        <div className="mt-8 whitespace-pre-wrap break-words leading-relaxed text-gray-800">
-          {post.content}
+        {/* El contenido viene en Markdown, los estilos están en globals.css */}
+        <div className="markdown mt-8">
+          <Markdown>{post.content}</Markdown>
         </div>
 
         <ul className="mt-8 flex flex-wrap gap-2">

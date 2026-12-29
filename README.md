@@ -17,7 +17,7 @@ Abre http://localhost:3000.
 
 ## Qué incluye
 
-- Lista de artículos con paginación y detalle con relacionados.
+- Lista de artículos con paginación y detalle con relacionados (el contenido en Markdown se muestra con formato).
 - Búsqueda por texto y filtros por categoría y etiqueta, guardados en la URL.
 - Registro, inicio y cierre de sesión.
 - Comentarios (hay que iniciar sesión).
@@ -42,5 +42,4 @@ Abre http://localhost:3000.
 ## Pendiente
 
 - La API no tiene endpoints para editar ni borrar comentarios.
-- El contenido en Markdown se muestra como texto.
 - El formulario de artículos todavía no permite elegir etiquetas.
